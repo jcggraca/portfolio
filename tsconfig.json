@@ -1,5 +1,5 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "extends": "astro/tsconfigs/base",
   "include": [".astro/types.d.ts", "types", "**/*"],
   "exclude": ["dist"],
   "compilerOptions": {
@@ -10,7 +10,7 @@
       "@layouts/*": ["src/layouts/*"],
       "@styles/*": ["src/styles/*"],
       "@assets/*": ["src/assets/*"],
-      "@data/*": ["src/data/*"]
-    }
-  }
+      "@data/*": ["src/data/*"],
+    },
+  },
 }

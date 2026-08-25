@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, passthroughImageService } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import partytown from "@astrojs/partytown";
@@ -10,4 +10,7 @@ export default defineConfig({
   },
   site: "https://joaograca.dev",
   integrations: [sitemap(), partytown()],
+  image: {
+    service: passthroughImageService(),
+  },
 });

@@ -3,13 +3,14 @@ import ArrowUpRight from "@assets/arrow-up-right.svg";
 import { socialLinks } from "@data/socials";
 import { Image } from "astro:assets";
 import Avatar from "@assets/me.avif";
+import siteConfig from "@/site.config";
 ---
 
 <section class="mb-16">
   <div class="mb-6 flex gap-2">
     <Image
       src={Avatar}
-      alt="It's me, João Graça"
+      alt={`It's me, ${siteConfig.author}`}
       class="rounded-lg"
       width={90}
       height={90}
@@ -18,42 +19,58 @@ import Avatar from "@assets/me.avif";
 
     <div>
       <span class="text-zinc-300">Hey, I'm</span>
-      <h1 class="text-4xl font-semibold text-zinc-100">João Graça</h1>
+      <h1 class="text-4xl font-semibold text-zinc-100">{siteConfig.author}</h1>
+      <span class="text-zinc-300">Frontend Developer & Game Dev Hobbyist</span>
     </div>
   </div>
 
   <p class="mb-4 text-zinc-300">
-    Frontend Engineer | React • TypeScript • Node.JS | 8+ years building
-    scalable web applications. Currently working for <a
+    Frontend Developer with 9+ years of experience building scalable,
+    accessible, and user-friendly web applications using React, TypeScript, and
+    modern web technologies. Currently open to new opportunities.
+    <!--  Currently working for <a
       class="text-zinc-200 underline decoration-zinc-600 underline-offset-4 sm:hover:decoration-zinc-400"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Bridge351 (opens in a new tab)`}
       href="https://www.bridge351.com/">Bridge351</a
-    >.
+    >. -->
+  </p>
+
+  <p class="mb-4 text-zinc-300">
+    Passionate about software development, open-source projects, and game
+    development. In my free time, I enjoy gaming, reading, films, chess, and
+    music.
   </p>
 
   <p class="text-zinc-300">
-    Passionate about coding. In my free time, I enjoy playing video games,
-    reading books, watching films, playing chess, and listening to music.
+    Currently pursuing a Bachelor's degree in Computer Engineering at{" "}
+    <a
+      class="text-zinc-200 underline decoration-zinc-600 underline-offset-4 sm:hover:decoration-zinc-400"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Universidade Aberta (opens in a new tab)`}
+      href="https://guiadoscursos.uab.pt/en/cursos/licenciatura-em-engenharia-informatica/"
+    >
+      Universidade Aberta
+    </a>
+    .
   </p>
 
   <ul class="flex flex-wrap mt-6 gap-x-6 gap-y-2">
-    {
-      socialLinks.map((link) => (
-        <li>
-          <a
-            class="flex items-center text-zinc-300 sm:hover:text-zinc-100 underline decoration-zinc-600 underline-offset-4 sm:hover:decoration-zinc-400"
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${link.name} (opens in a new tab)`}
-          >
-            {link.name}
-            <ArrowUpRight />
-          </a>
-        </li>
-      ))
-    }
+    {socialLinks.map((link) => (
+      <li>
+        <a
+          class="flex items-center text-zinc-300 sm:hover:text-zinc-100 underline decoration-zinc-600 underline-offset-4 sm:hover:decoration-zinc-400"
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${link.name} (opens in a new tab)`}
+        >
+          {link.name}
+          <ArrowUpRight />
+        </a>
+      </li>
+    ))}
   </ul>
 </section>

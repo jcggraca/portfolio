@@ -33,7 +33,7 @@ const title = isHomePage ? "Projects" : "All Projects";
               {project.description}
             </p>
             <ul>
-              {project.tags.map((tag) => (
+              {project.tech.map((tag) => (
                 <li class="inline-flex items-center rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-0.5 text-xs font-medium text-zinc-300 backdrop-blur mr-2">
                   {tag}
                 </li>

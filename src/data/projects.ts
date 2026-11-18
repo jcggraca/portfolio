@@ -2,21 +2,21 @@ export const projects = [
   {
     name: "Hardware Info",
     description:
-      "Cross-platform desktop system monitor built with Electron and React that displays real-time CPU and memory usage with a lightweight interface.",
+      "A cross-platform desktop application for monitoring CPU and memory usage in real time, built with Electron and React. Designed with a lightweight, intuitive interface.",
     url: "https://gitlab.com/jcggraca/hardware-info",
     repo: "https://gitlab.com/jcggraca/hardware-info",
-    featured: true,
-    tags: ["Electron", "Typescript", "Vite", "React", "Playwright", "Vitest"],
+    featured: false,
+    tech: ["Electron", "TypeScript", "Vite", "React", "Playwright", "Vitest"],
   },
   {
-    name: "Book Haven — Store (WIP)(Self-hosted)",
+    name: "Book Haven — Store (WIP)",
     description:
-      "Self-hosted online bookstore with Stripe checkout built using React, Fastify, and Drizzle ORM in a full-stack TypeScript monorepo.",
+      "A self-hostable online bookstore featuring Stripe-powered checkout. Built with React, Fastify, and Drizzle ORM in a full-stack TypeScript monorepo managed with Turborepo.",
     url: "https://bookhaven.jgraca.xyz/",
     repo: "https://gitlab.com/jcggraca/mono-book-store",
     featured: true,
-    tags: [
-      "Typescript",
+    tech: [
+      "TypeScript",
       "React",
       "Vite",
       "Fastify",
@@ -26,38 +26,39 @@ export const projects = [
     ],
   },
   {
-    name: "Book Haven - Admin (WIP)(Self-hosted)",
+    name: "Book Haven — Admin (WIP)",
     description:
-      "Admin dashboard for managing books, orders, and store data for the Book Haven platform.",
+      "A dedicated administration dashboard for the Book Haven platform, providing a centralized interface for managing books, orders, and store data.",
     url: "https://bookhavenadmin.jgraca.xyz/",
     repo: "https://gitlab.com/jcggraca/mono-book-store",
     featured: false,
-    tags: ["Typescript", "React", "Vite", "Drizzle ORM", "Turborepo", "Vitest"],
+    tech: ["TypeScript", "React", "Vite", "Drizzle ORM", "Turborepo", "Vitest"],
   },
   {
     name: "Balance",
     description:
-      "Progressive Web App for tracking expenses and managing personal finances, built with React and TypeScript.",
+      "A personal finance Progressive Web App (PWA) for tracking expenses, managing transactions, and keeping finances organized. Built with React and TypeScript, with a focus on simplicity and responsive design.",
     url: "https://balance.joaograca.dev",
     repo: "https://gitlab.com/jcggraca/balance",
     featured: true,
-    tags: ["PWA", "Typescript", "React", "Vite", "Vitest"],
+    tech: ["PWA", "TypeScript", "React", "Vite", "Vitest"],
   },
   {
     name: "Portfolio",
     description:
-      "Personal developer portfolio built with Astro and Tailwind CSS, focused on performance, minimal design, and showcasing projects.",
+      "A minimalist personal portfolio built with Astro and Tailwind CSS, designed to showcase projects and technical experience with a focus on performance and accessibility.",
     url: "https://joaograca.dev",
     repo: "https://gitlab.com/jcggraca/portfolio",
-    featured: true,
-    tags: ["Astro", "Typescript", "Tailwind CSS"],
+    featured: false,
+    tech: ["Astro", "TypeScript", "Tailwind CSS"],
   },
   {
     name: "Resume Maker",
-    description: "A minimalist resumer maker built with react.",
+    description:
+      "A lightweight and minimalist web application for creating professional resumes through a simple and user-friendly interface. Built with React and TypeScript.",
     url: "https://resumemaker.joaograca.dev",
     repo: "https://gitlab.com/jcggraca/resume-maker",
     featured: false,
-    tags: ["Typescript", "React", "Vite", "Vitest"],
+    tech: ["TypeScript", "React", "Vite", "Vitest"],
   },
 ];

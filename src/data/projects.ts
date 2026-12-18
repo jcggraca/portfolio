@@ -1,12 +1,25 @@
 export const projects = [
   {
+    name: "Lexiwordle",
+    description:
+      "A bilingual Wordle-inspired game where each guess is used on two boards simultaneously, challenging players to find both a Portuguese and an English word with the same attempts.",
+    url: "https://lexiwordle.jgraca.xyz/",
+    repo: "https://github.com/jcggraca/lexiwordle",
+    featured: true,
+    tech: ["SolidJS 2", "TypeScript", "Vite", "Vitest", "SQLite"],
+    host: "Self-host",
+    screenshot: "",
+  },
+  {
     name: "Hardware Info",
     description:
       "A cross-platform desktop application for monitoring CPU and memory usage in real time, built with Electron and React. Designed with a lightweight, intuitive interface.",
-    url: "https://gitlab.com/jcggraca/hardware-info",
+    url: false,
     repo: "https://gitlab.com/jcggraca/hardware-info",
     featured: false,
     tech: ["Electron", "TypeScript", "Vite", "React", "Playwright", "Vitest"],
+    host: false,
+    screenshot: "",
   },
   {
     name: "Book Haven — Store (WIP)",
@@ -24,6 +37,8 @@ export const projects = [
       "Vitest",
       "Turborepo",
     ],
+    host: "Self-host",
+    screenshot: "",
   },
   {
     name: "Book Haven — Admin (WIP)",
@@ -33,6 +48,8 @@ export const projects = [
     repo: "https://gitlab.com/jcggraca/mono-book-store",
     featured: false,
     tech: ["TypeScript", "React", "Vite", "Drizzle ORM", "Turborepo", "Vitest"],
+    host: "Self-host",
+    screenshot: "",
   },
   {
     name: "Balance",
@@ -42,6 +59,8 @@ export const projects = [
     repo: "https://gitlab.com/jcggraca/balance",
     featured: true,
     tech: ["PWA", "TypeScript", "React", "Vite", "Vitest"],
+    host: "Vercel",
+    screenshot: "",
   },
   {
     name: "Portfolio",
@@ -51,6 +70,8 @@ export const projects = [
     repo: "https://gitlab.com/jcggraca/portfolio",
     featured: false,
     tech: ["Astro", "TypeScript", "Tailwind CSS"],
+    host: "Vercel",
+    screenshot: "",
   },
   {
     name: "Resume Maker",
@@ -60,5 +81,7 @@ export const projects = [
     repo: "https://gitlab.com/jcggraca/resume-maker",
     featured: false,
     tech: ["TypeScript", "React", "Vite", "Vitest"],
+    host: "Vercel",
+    screenshot: "",
   },
 ];

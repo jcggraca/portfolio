@@ -1,14 +1,14 @@
 export const socialLinks = [
   {
-    name: "Linkedin",
+    name: "LinkedIn",
     url: "https://www.linkedin.com/in/jcggraca/",
   },
   {
-    name: "Gitlab (Main Repo)",
+    name: "GitLab (Main Repo)",
     url: "https://gitlab.com/jcggraca",
   },
   {
-    name: "Github",
+    name: "GitHub",
     url: "https://github.com/jcggraca",
   },
   {

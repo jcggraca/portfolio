@@ -1,57 +1,51 @@
-# Joao Graça — Portfolio
+# João Graça — Portfolio
 
-Personal portfolio website showcasing my projects and work as a Front-End Developer.
+My personal portfolio: projects and work as a Frontend Developer.
 
-🔗 Live Demo: [joaograca.dev](https://joaograca.dev)
-
-## 🌐 Portfolio Website
-
-A modern developer portfolio built with Astro and Tailwind CSS.
-It showcases my projects with a fast, responsive, and minimalist design.
-
-## ✨ Features
-
-- ⚡ Built with Astro for fast performance
-- 🎨 Styled using Tailwind CSS
-- 📱 Fully responsive design
-- 🧩 Component-based structure
-- 🚀 Optimized for SEO and performance
-
-## 🛠️ Tech Stack
-
-- Astro
-- Tailwind CSS
-- TypeScript
-
-## 🚀 Getting Started
-
-Clone the repository:
-
-git clone https://gitlab.com/jcggraca/portfolio.git  
-cd portfolio
-
-Install dependencies:
-
-`npm install`
-
-Run the development server:
-
-`npm run dev`
-
-## 📦 Build
-
-Create a production build:
-
-`npm run build`
-
-Preview locally:
-
-`npm run preview`
-
-## 📸 Screenshot
+**Live:** [joaograca.dev](https://joaograca.dev)
 
 ![Portfolio screenshot](./screenshot.png)
 
-## 📄 License
+## Tech stack
 
-This project is open source and available under the MIT License.
+- [Astro](https://astro.build) — static site generation
+- [Tailwind CSS](https://tailwindcss.com) — styling
+- TypeScript
+
+## Features
+
+- Projects driven by a single data file, with a featured selection on the home page and a full list on `/archive`
+- Tech tags, hosting badges, and live/repository links for each project
+- Animated starfield background
+- Responsive, minimal layout
+
+## Getting started
+
+Requires Node.js 18+.
+
+```bash
+pnpm install
+pnpm run dev      # start the dev server at http://localhost:4321
+pnpm run build    # build to ./dist
+pnpm run preview  # preview the production build
+```
+
+## Adding a project
+
+Projects are defined in `src/data/projects.ts`. Each entry looks like:
+
+```ts
+{
+  name: "Lexiwordle",
+  description: "A bilingual Wordle-inspired game…",
+  url: "https://…",
+  repo: "https://…",
+  host: "Self-host",        // or "Vercel"
+  tech: ["SolidJS 2", "TypeScript", "Vite"],
+  featured: true,           // show on the home page
+}
+```
+
+## License
+
+[MIT](./LICENSE)

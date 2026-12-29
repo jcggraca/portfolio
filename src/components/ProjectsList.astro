@@ -17,7 +17,13 @@ const hosts: Record<string, { icon: typeof Server; label: string }> = {
 };
 ---
 
-<section id="projects" class:list={[isHomePage && "section"]}>
+<section
+  id="projects"
+  class:list={[
+    "lg:scroll-mt-12",
+    isHomePage && "mt-14 border-t border-rule pt-10",
+  ]}
+>
   {isHomePage ? (
     <TitleSection title={title} link="/archive" />
   ) : (
@@ -41,7 +47,7 @@ const hosts: Record<string, { icon: typeof Server; label: string }> = {
                 src={screenshot}
                 alt={project.screenshotAlt ?? `Screenshot of ${project.name}`}
                 class="w-full aspect-[1920/920] rounded-md sm:mt-1.5 border border-rule object-cover object-top"
-                loading={index < 3 ? "eager" : "lazy"}
+                loading={index < 4 ? "eager" : "lazy"}
               />
             )}
             <div class="min-w-0 space-y-2 sm:col-start-2">

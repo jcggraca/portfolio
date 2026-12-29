@@ -14,8 +14,8 @@ const sections = [
 ];
 ---
 
-<header class="sidebar">
-  <div class="sidebar__identity">
+<header class="mb-10 grid gap-6 lg:mb-0 lg:gap-10 lg:self-start lg:tall:sticky lg:tall:top-24">
+  <div class="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-6">
     <Image
       src={Avatar}
       alt={`It’s me, ${siteConfig.author}`}
@@ -26,7 +26,7 @@ const sections = [
     />
 
     <div>
-      <Name class="sidebar__name">
+      <Name class="text-4xl/[1.15] font-semibold tracking-[-0.02em] text-ink lg:text-5xl/[1.1]">
         <span class="block text-base font-normal tracking-normal text-ink-2">
           Hey, I’m
         </span>
@@ -37,11 +37,14 @@ const sections = [
     </div>
   </div>
 
-  <nav class="sidebar__nav" aria-label="Sections">
+  <nav data-section-nav class="hidden lg:block" aria-label="Sections">
     <ul>
       {sections.map((section) => (
         <li>
-          <a href={isHomePage ? `#${section.id}` : `/#${section.id}`}>
+          <a
+            class="flex min-h-9 items-center border-l-2 border-rule pl-4 text-muted hover:text-ink active:text-accent aria-[current]:border-accent aria-[current]:font-medium aria-[current]:text-ink"
+            href={isHomePage ? `#${section.id}` : `/#${section.id}`}
+          >
             {section.name}
           </a>
         </li>
@@ -53,11 +56,10 @@ const sections = [
 </header>
 
 <script>
-  // Marks the section being read. The menu works as plain links without this.
   const links = new Map(
     [
       ...document.querySelectorAll<HTMLAnchorElement>(
-        '.sidebar__nav a[href^="#"]',
+        '[data-section-nav] a[href^="#"]',
       ),
     ].map((link) => [link.hash.slice(1), link]),
   );
@@ -73,7 +75,8 @@ const sections = [
       ? targets.at(-1)
       : targets.findLast(
           (section) =>
-            section.getBoundingClientRect().top <= window.innerHeight * 0.35,
+            section.getBoundingClientRect().top <=
+            Math.min(window.innerHeight * 0.35, 240),
         );
 
     links.forEach((link, id) => {

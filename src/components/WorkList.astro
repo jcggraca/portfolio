@@ -8,7 +8,7 @@ const monthYear = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-// Dates in work.ts are written as DD/MM/YYYY-DD/MM/YYYY.
+// DD/MM/YYYY-DD/MM/YYYY
 function parsePeriod(period: string) {
   return period.split("-").map((date) => {
     const [, month, year] = date.trim().split("/");
@@ -21,8 +21,10 @@ function parsePeriod(period: string) {
 }
 ---
 
-<section id="work" class="section">
-  <h2 class="section-title mb-8">Work</h2>
+<section id="work" class="mt-14 border-t border-rule pt-10 lg:scroll-mt-12">
+  <h2 class="mb-8 text-[1.75rem]/[1.2] font-semibold tracking-[-0.02em] text-ink">
+    Work
+  </h2>
 
   <ul class="space-y-8">
     {work.map((job) => {
@@ -33,10 +35,13 @@ function parsePeriod(period: string) {
           <h3 class="font-medium text-ink sm:col-start-2 sm:row-start-1">
             <Link url={job.url} name={job.name} />
           </h3>
-          <p class="text-sm sm:col-start-2">{job.role}</p>
+          <p class="text-sm sm:col-start-2 sm:row-start-2">{job.role}</p>
           <p class="text-sm text-muted sm:col-start-1 sm:row-start-1">
             <time datetime={start.iso}>{start.label}</time> to{" "}
             <time datetime={end.iso}>{end.label}</time>
+          </p>
+          <p class="text-sm text-muted sm:col-start-1 sm:row-start-2">
+            {job.local}
           </p>
           {job.description && (
             <p class="mt-1 text-sm leading-relaxed sm:col-start-2">

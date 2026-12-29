@@ -1,4 +1,7 @@
-<canvas class="stars fixed w-full h-full z-0" aria-hidden="true"></canvas>
+<canvas
+  class="fixed z-0 h-full w-full text-ink opacity-35 lg:opacity-90 lg:mask-[linear-gradient(to_right,black_calc(50%-16rem),rgb(0_0_0/0.25)_calc(50%-8rem),rgb(0_0_0/0.25)_calc(50%+34rem),black_calc(50%+40rem))]"
+  aria-hidden="true"
+></canvas>
 
 <script>
   interface starsType {
@@ -35,7 +38,6 @@
   });
   reducedMotion.addEventListener("change", start);
 
-  // Visitors who ask for reduced motion get one still frame of the same sky.
   function start(): void {
     cancelAnimationFrame(frame);
 

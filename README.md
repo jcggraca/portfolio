@@ -1,6 +1,6 @@
 # João Graça — Portfolio
 
-My personal portfolio: projects and work as a Frontend Developer.
+My personal portfolio, projects and work as a Frontend Developer.
 
 **Live:** [joaograca.dev](https://joaograca.dev)
 
@@ -15,35 +15,19 @@ My personal portfolio: projects and work as a Frontend Developer.
 ## Features
 
 - Projects driven by a single data file, with a featured selection on the home page and a full list on `/archive`
-- Tech tags, hosting badges, and live/repository links for each project
-- Animated starfield background
+- Screenshot, tech tags, hosting badge, and live/repository links for each project
+- Work history with dates, location, and a short description
+- Sidebar with a section menu and social links that stays visible on desktop
+- Animated starfield background, still when reduced motion is on
 - Responsive, minimal layout
 
 ## Getting started
 
-Requires Node.js 18+.
+Requires Node.js 22+.
 
 ```bash
 pnpm install
-pnpm run dev      # start the dev server at http://localhost:4321
-pnpm run build    # build to ./dist
-pnpm run preview  # preview the production build
-```
-
-## Adding a project
-
-Projects are defined in `src/data/projects.ts`. Each entry looks like:
-
-```ts
-{
-  name: "Lexiwordle",
-  description: "A bilingual Wordle-inspired game…",
-  url: "https://…",
-  repo: "https://…",
-  host: "Self-host",        // or "Vercel"
-  tech: ["SolidJS 2", "TypeScript", "Vite"],
-  featured: true,           // show on the home page
-}
+pnpm run dev
 ```
 
 ## License

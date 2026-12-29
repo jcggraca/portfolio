@@ -1,11 +1,12 @@
 ---
+import Link from "./Link.astro";
+
 const { title, link } = Astro.props;
 ---
 
-<div class="flex items-baseline justify-between gap-4 mb-8">
-  <h2 class="section-title">{title}</h2>
-
-  <a href={link} class="link shrink-0">
-    All projects
-  </a>
+<div class="mb-8 flex items-baseline justify-between gap-4">
+  <h2 class="text-[1.75rem]/[1.2] font-semibold tracking-[-0.02em] text-ink">
+    {title}
+  </h2>
+  <Link url={link} name="All projects" class="shrink-0" />
 </div>

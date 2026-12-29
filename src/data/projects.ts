@@ -22,7 +22,7 @@ export const projects = [
   {
     name: "Lexiwordle",
     description:
-      "A Wordle-style game played on two boards at once: every guess counts towards both a Portuguese word and an English one.",
+      "Wordle with two boards. Each guess counts for a Portuguese word and an English word.",
     url: "https://lexiwordle.jgraca.xyz/",
     repo: "https://github.com/jcggraca/lexiwordle",
     featured: true,
@@ -34,7 +34,7 @@ export const projects = [
   {
     name: "Portfolio",
     description:
-      "This site: a small static portfolio with a starfield drawn on canvas, built to load fast and work well with a keyboard or screen reader.",
+      "This website. The stars in the background are drawn on a canvas.",
     url: "https://joaograca.dev",
     repo: "https://gitlab.com/jcggraca/portfolio",
     featured: false,
@@ -46,7 +46,7 @@ export const projects = [
   {
     name: "Resume Maker",
     description:
-      "Fill in a form and watch your resume take shape beside it, then download it as a PDF. Everything stays in your browser and is never uploaded.",
+      "Make a resume and download it as a PDF. Your data stays in the browser.",
     url: "https://resumemaker.joaograca.dev",
     repo: "https://gitlab.com/jcggraca/resume-maker",
     featured: true,
@@ -78,7 +78,7 @@ export const projects = [
   {
     name: "Book Haven Admin (WIP)",
     description:
-      "The back office for Book Haven: one place to manage books, authors, categories and orders.",
+      "Admin panel for Book Haven, to manage books, authors, categories and orders.",
     url: "https://bookhavenadmin.jgraca.xyz/",
     repo: "https://gitlab.com/jcggraca/mono-book-store",
     featured: false,
@@ -90,7 +90,7 @@ export const projects = [
   {
     name: "Balance",
     description:
-      "A personal finance app you can install on your phone or computer. Track your expenses, see where each month’s money goes by category, and keep every transaction in one place.",
+      "An app to track expenses and see how much you spend per category each month.",
     url: "https://balance.joaograca.dev",
     repo: "https://gitlab.com/jcggraca/balance",
     featured: true,

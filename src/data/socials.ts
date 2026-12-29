@@ -4,7 +4,7 @@ export const socialLinks = [
     url: "https://www.linkedin.com/in/jcggraca/",
   },
   {
-    name: "GitLab (Main Repo)",
+    name: "GitLab",
     url: "https://gitlab.com/jcggraca",
   },
   {

@@ -1,0 +1,12 @@
+---
+import { socialLinks } from "@data/socials";
+import Link from "./Link.astro";
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2">
+  {socialLinks.map((link) => (
+    <li>
+      <Link url={link.url} name={link.name} />
+    </li>
+  ))}
+</ul>

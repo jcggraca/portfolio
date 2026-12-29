@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.3.8 || 0.4.5'
-  - astro@7.2.6 || 7.3.1 || 7.4.2 || 7.4.13
+  - astro@7.2.6 || 7.3.1 || 7.4.2 || 7.4.13 || 7.5.4
   - prettier@3.9.9
   - prettier-plugin-astro@1.1.0 || 1.1.1 || 1.1.2
   - '@astrojs/check@0.9.12'
@@ -10,5 +10,6 @@ minimumReleaseAgeExclude:
   - '@astrojs/partytown@2.1.9'
   - '@astrojs/prism@4.1.1'
   - '@astrojs/telemetry@3.4.1'
-  - '@astrojs/runtime@0.1.2'
+  - '@astrojs/runtime@0.1.2 || 0.1.6'
   - '@astrojs/sitemap@3.7.6'
+  - '@astrojs/vite-plugin-astro@0.1.9'

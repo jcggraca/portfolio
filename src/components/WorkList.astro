@@ -1,0 +1,50 @@
+---
+import { work } from "@data/work";
+import Link from "./Link.astro";
+
+const monthYear = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// Dates in work.ts are written as DD/MM/YYYY-DD/MM/YYYY.
+function parsePeriod(period: string) {
+  return period.split("-").map((date) => {
+    const [, month, year] = date.trim().split("/");
+
+    return {
+      iso: `${year}-${month}`,
+      label: monthYear.format(new Date(`${year}-${month}-01T00:00:00Z`)),
+    };
+  });
+}
+---
+
+<section id="work" class="section">
+  <h2 class="section-title mb-8">Work</h2>
+
+  <ul class="space-y-8">
+    {work.map((job) => {
+      const [start, end] = parsePeriod(job.date);
+
+      return (
+        <li class="grid gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-5">
+          <h3 class="font-medium text-ink sm:col-start-2 sm:row-start-1">
+            <Link url={job.url} name={job.name} />
+          </h3>
+          <p class="text-sm sm:col-start-2">{job.role}</p>
+          <p class="text-sm text-muted sm:col-start-1 sm:row-start-1">
+            <time datetime={start.iso}>{start.label}</time> to{" "}
+            <time datetime={end.iso}>{end.label}</time>
+          </p>
+          {job.description && (
+            <p class="mt-1 text-sm leading-relaxed sm:col-start-2">
+              {job.description}
+            </p>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>

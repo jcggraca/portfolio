@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { projects } from "@data/projects";
 import Title from "./Title.astro";
 import TitleSection from "./TitleSection.astro";
@@ -8,58 +9,74 @@ import Triangle from "@assets/triangle.svg";
 
 const { isHomePage = false } = Astro.props;
 const title = isHomePage ? "Projects" : "All Projects";
+const Heading = isHomePage ? "h3" : "h2";
 
-const hostIcons: Record<string, typeof Server> = {
-  "Self-host": Server,
-  Vercel: Triangle,
+const hosts: Record<string, { icon: typeof Server; label: string }> = {
+  "Self-host": { icon: Server, label: "Self-hosted" },
+  Vercel: { icon: Triangle, label: "Vercel" },
 };
 ---
 
-<section>
+<section id="projects" class:list={[isHomePage && "section"]}>
   {isHomePage ? (
     <TitleSection title={title} link="/archive" />
   ) : (
     <Title title={title} />
   )}
 
-  <ul class="space-y-6 pb-8">
+  <ul class="space-y-10">
     {projects
       .filter((project) => !isHomePage || project.featured)
-      .map((project) => {
-        const HostIcon =
-          typeof project.host === "string" ? hostIcons[project.host] : null;
+      .map((project, index) => {
+        const host =
+          typeof project.host === "string" ? hosts[project.host] : null;
+        const HostIcon = host?.icon;
+        const screenshot =
+          typeof project.screenshot !== "string" ? project.screenshot : null;
 
         return (
-          <li class="space-y-1">
-            <div class="w-fit flex gap-4">
-              {project.url ? (
-                <Link url={project.url} name={project.name} />
-              ) : (
-                <span class="group flex items-center font-medium text-zinc-100 decoration-zinc-600">
-                  {project.name}
-                </span>
-              )}
-              {project.repo && <Link url={project.repo} name="Repository" />}
+          <li class="grid gap-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-5">
+            {screenshot && (
+              <Image
+                src={screenshot}
+                alt={project.screenshotAlt ?? `Screenshot of ${project.name}`}
+                class="w-full aspect-[1920/920] rounded-md sm:mt-1.5 border border-rule object-cover object-top"
+                loading={index < 3 ? "eager" : "lazy"}
+              />
+            )}
+            <div class="min-w-0 space-y-2 sm:col-start-2">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <Heading class="font-medium text-ink">
+                  {typeof project.url === "string" ? (
+                    <Link url={project.url} name={project.name} />
+                  ) : (
+                    project.name
+                  )}
+                </Heading>
+                {project.repo && (
+                  <Link
+                    url={project.repo}
+                    name="Repository"
+                    label={`Repository for ${project.name}`}
+                  />
+                )}
+              </div>
+              <p class="text-sm leading-relaxed">{project.description}</p>
+              <ul class="flex flex-wrap items-center gap-2 text-xs font-medium leading-5">
+                {host && HostIcon && (
+                  <li class="flex items-center gap-1.5 border-r border-rule pr-3 mr-1 text-muted">
+                    <HostIcon class="size-3.5 shrink-0" aria-hidden="true" />
+                    <span class="sr-only">Hosting:</span>
+                    {host.label}
+                  </li>
+                )}
+                {project.tech.map((tag) => (
+                  <li class="rounded-md border border-rule bg-surface px-2.5 py-0.5">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p class="text-sm leading-relaxed text-zinc-300">
-              {project.description}
-            </p>
-            <ul class="flex flex-wrap items-center gap-2">
-              {project.host && HostIcon && (
-                <li
-                  class="flex items-center border-r border-zinc-700 pr-2 gap-1.5 px-2.5 py-0.5 text-xs font-medium leading-5 text-zinc-200"
-                  title={`Hosted on ${project.host}`}
-                >
-                  <span class="sr-only">Hosted on {project.host}</span>
-                  <HostIcon class="size-3.5 shrink-0" aria-hidden="true" />
-                </li>
-              )}
-              {project.tech.map((tag) => (
-                <li class="flex items-center rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-0.5 text-xs font-medium leading-5 text-zinc-300 backdrop-blur">
-                  {tag}
-                </li>
-              ))}
-            </ul>
           </li>
         );
       })}

@@ -1,22 +1,69 @@
+import bookhavenadmin from "@assets/projects/bookhavenadmin.avif";
+import hardwareinfo from "@assets/projects/hardwareinfo.avif";
+import balance from "@assets/projects/balance.avif";
+import bookhaven from "@assets/projects/bookhaven.avif";
+import cak from "@assets/projects/cak.avif";
+import lexiwordle from "@assets/projects/lexiwordle.avif";
+import resumemaker from "@assets/projects/resumemaker.avif";
+import portfolio from "@assets/projects/portfolio.avif";
+
 export const projects = [
   {
-    name: "Hardware Info",
-    description:
-      "Cross-platform desktop system monitor built with Electron and React that displays real-time CPU and memory usage with a lightweight interface.",
-    url: "https://gitlab.com/jcggraca/hardware-info",
-    repo: "https://gitlab.com/jcggraca/hardware-info",
+    name: "Cards Against Key",
+    description: "A fill-in-the-blank card game to play online with friends.",
+    url: "https://cak.jgraca.xyz/",
+    repo: "https://github.com/jcggraca/cards-against-key",
     featured: true,
-    tags: ["Electron", "Typescript", "Vite", "React", "Playwright", "Vitest"],
+    tech: ["SolidJS 2", "TypeScript", "Vite", "Vitest"],
+    host: "Self-host",
+    screenshot: cak,
+    screenshotAlt: "Cards Against Key start screen",
   },
   {
-    name: "Book Haven — Store (WIP)(Self-hosted)",
+    name: "Lexiwordle",
     description:
-      "Self-hosted online bookstore with Stripe checkout built using React, Fastify, and Drizzle ORM in a full-stack TypeScript monorepo.",
+      "Wordle with two boards. Each guess counts for a Portuguese word and an English word.",
+    url: "https://lexiwordle.jgraca.xyz/",
+    repo: "https://github.com/jcggraca/lexiwordle",
+    featured: true,
+    tech: ["SolidJS 2", "TypeScript", "Vite", "Vitest", "SQLite"],
+    host: "Self-host",
+    screenshot: lexiwordle,
+    screenshotAlt: "Finished Lexiwordle game",
+  },
+  {
+    name: "Portfolio",
+    description:
+      "This website. The stars in the background are drawn on a canvas.",
+    url: "https://joaograca.dev",
+    repo: "https://gitlab.com/jcggraca/portfolio",
+    featured: false,
+    tech: ["Astro", "TypeScript", "Tailwind CSS"],
+    host: "Vercel",
+    screenshot: portfolio,
+    screenshotAlt: "Portfolio homepage",
+  },
+  {
+    name: "Resume Maker",
+    description:
+      "Make a resume and download it as a PDF. Your data stays in the browser.",
+    url: "https://resumemaker.joaograca.dev",
+    repo: "https://gitlab.com/jcggraca/resume-maker",
+    featured: true,
+    tech: ["TypeScript", "React", "Vite", "Vitest"],
+    host: "Vercel",
+    screenshot: resumemaker,
+    screenshotAlt: "Resume Maker editor",
+  },
+  {
+    name: "Book Haven Store (WIP)",
+    description:
+      "A self-hostable online bookstore with Stripe checkout. It shares one full-stack monorepo with its admin dashboard.",
     url: "https://bookhaven.jgraca.xyz/",
     repo: "https://gitlab.com/jcggraca/mono-book-store",
-    featured: true,
-    tags: [
-      "Typescript",
+    featured: false,
+    tech: [
+      "TypeScript",
       "React",
       "Vite",
       "Fastify",
@@ -24,40 +71,44 @@ export const projects = [
       "Vitest",
       "Turborepo",
     ],
+    host: "Self-host",
+    screenshot: bookhaven,
+    screenshotAlt: "Book Haven storefront",
   },
   {
-    name: "Book Haven - Admin (WIP)(Self-hosted)",
+    name: "Book Haven Admin (WIP)",
     description:
-      "Admin dashboard for managing books, orders, and store data for the Book Haven platform.",
+      "Admin panel for Book Haven, to manage books, authors, categories and orders.",
     url: "https://bookhavenadmin.jgraca.xyz/",
     repo: "https://gitlab.com/jcggraca/mono-book-store",
     featured: false,
-    tags: ["Typescript", "React", "Vite", "Drizzle ORM", "Turborepo", "Vitest"],
+    tech: ["TypeScript", "React", "Vite", "Drizzle ORM", "Turborepo", "Vitest"],
+    host: "Self-host",
+    screenshot: bookhavenadmin,
+    screenshotAlt: "Book Haven Admin book list",
   },
   {
     name: "Balance",
     description:
-      "Progressive Web App for tracking expenses and managing personal finances, built with React and TypeScript.",
+      "An app to track expenses and see how much you spend per category each month.",
     url: "https://balance.joaograca.dev",
     repo: "https://gitlab.com/jcggraca/balance",
     featured: true,
-    tags: ["PWA", "Typescript", "React", "Vite", "Vitest"],
+    tech: ["PWA", "TypeScript", "React", "Vite", "Vitest"],
+    host: "Vercel",
+    screenshot: balance,
+    screenshotAlt: "Balance dashboard",
   },
   {
-    name: "Portfolio",
+    name: "Hardware Info",
     description:
-      "Personal developer portfolio built with Astro and Tailwind CSS, focused on performance, minimal design, and showcasing projects.",
-    url: "https://joaograca.dev",
-    repo: "https://gitlab.com/jcggraca/portfolio",
-    featured: true,
-    tags: ["Astro", "Typescript", "Tailwind CSS"],
-  },
-  {
-    name: "Resume Maker",
-    description: "A minimalist resumer maker built with react.",
-    url: "https://resumemaker.joaograca.dev",
-    repo: "https://gitlab.com/jcggraca/resume-maker",
+      "A desktop app that shows CPU, memory, storage and battery use in real time, on Linux and Windows.",
+    url: false,
+    repo: "https://gitlab.com/jcggraca/hardware-info",
     featured: false,
-    tags: ["Typescript", "React", "Vite", "Vitest"],
+    tech: ["Electron", "TypeScript", "Vite", "React", "Playwright", "Vitest"],
+    host: false,
+    screenshot: hardwareinfo,
+    screenshotAlt: "Hardware Info CPU view",
   },
 ];

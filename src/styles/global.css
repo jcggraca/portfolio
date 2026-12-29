@@ -1,11 +1,61 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@custom-variant tall (@media (min-height: 42rem));
 
 @theme {
-  --font-sans: 'Inter', 'sans-serif';
+  --font-sans: "Inter", sans-serif;
+
+  --color-paper: oklch(14% 0.014 245);
+  --color-surface: oklch(19% 0.014 245);
+  --color-glow: oklch(27% 0.045 245);
+  --color-rule: oklch(32% 0.016 245);
+  --color-line: oklch(52% 0.018 245);
+  --color-muted: oklch(74% 0.014 245);
+  --color-ink-2: oklch(87% 0.01 245);
+  --color-ink: oklch(96% 0.006 245);
+  --color-accent: oklch(82% 0.12 245);
 }
 
-body {
-  background-color: #000;
-  background-image: radial-gradient(circle at top right, rgba(121, 68, 154, 0.13), transparent),
-    radial-gradient(circle at 20% 80%, rgba(41, 196, 255, 0.13), transparent);
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-line) var(--color-paper);
+  }
+
+  ::selection {
+    color: var(--color-paper);
+    background-color: var(--color-accent);
+  }
+
+  body {
+    color: var(--color-ink-2);
+    background-color: var(--color-paper);
+    background-image: radial-gradient(
+      circle at 20% 80%,
+      var(--color-glow),
+      transparent 60%
+    );
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 }

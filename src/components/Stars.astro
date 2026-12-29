@@ -1,4 +1,7 @@
-<canvas class="fixed w-full h-full z-0" aria-hidden="true"></canvas>
+<canvas
+  class="fixed z-0 h-full w-full text-ink opacity-35 lg:opacity-90 lg:mask-[linear-gradient(to_right,black_calc(50%-16rem),rgb(0_0_0/0.25)_calc(50%-8rem),rgb(0_0_0/0.25)_calc(50%+34rem),black_calc(50%+40rem))]"
+  aria-hidden="true"
+></canvas>
 
 <script>
   interface starsType {
@@ -7,7 +10,6 @@
     z: number;
   }
 
-  const STAR_COLOR = "#fff";
   const STAR_SIZE = 3;
   const STAR_MIN_SCALE = 0.2;
   const OVERFLOW_THRESHOLD = 50;
@@ -15,6 +17,8 @@
 
   const canvas = document.querySelector("canvas") as HTMLCanvasElement;
   const context = canvas.getContext("2d")!;
+  const STAR_COLOR = getComputedStyle(canvas).color;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let scale = 1;
   let width: number;
@@ -22,11 +26,32 @@
   let stars: starsType[] = [];
   let velocity = { x: 0, y: 0, tx: 0, ty: 0, z: 0.0005 };
 
+  let frame = 0;
+
   generate();
   resize();
-  step();
+  start();
 
-  window.onresize = resize;
+  window.addEventListener("resize", () => {
+    resize();
+    if (reducedMotion.matches) drawStill();
+  });
+  reducedMotion.addEventListener("change", start);
+
+  function start(): void {
+    cancelAnimationFrame(frame);
+
+    if (reducedMotion.matches) {
+      drawStill();
+    } else {
+      step();
+    }
+  }
+
+  function drawStill(): void {
+    context.clearRect(0, 0, width, height);
+    render();
+  }
 
   function generate() {
     stars = Array.from({ length: STAR_COUNT }, () => ({
@@ -102,7 +127,7 @@
     update();
     render();
 
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
   }
 
   function update(): void {

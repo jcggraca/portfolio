@@ -1,21 +1,30 @@
 ---
-import ArrowUpRight from "@assets/arrow-up-right.svg";
-const { url, name, internal = false } = Astro.props;
+interface Props {
+  url: string;
+  name: string;
+  label?: string;
+  class?: string;
+}
 
-const props = internal
-  ? {}
-  : {
+const { url, name, label = name, class: className } = Astro.props;
+const isExternal = url.startsWith("http");
+
+const props = isExternal
+  ? {
       target: "_blank",
       rel: "noopener noreferrer",
-      "aria-label": `${name} live (opens in a new tab)`,
-    };
+      "aria-label": `${label} (opens in a new tab)`,
+    }
+  : {};
 ---
 
 <a
-  class="group flex items-center font-medium text-zinc-100 underline decoration-zinc-600 underline-offset-4 sm:hover:decoration-zinc-400"
+  class:list={[
+    "text-ink underline decoration-line underline-offset-4 hover:decoration-accent active:text-accent",
+    className,
+  ]}
   href={url}
   {...props}
 >
   {name}
-  <ArrowUpRight class="ml-1 text-zinc-400 sm:group-hover:text-zinc-200" />
 </a>

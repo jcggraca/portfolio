@@ -1,13 +1,5 @@
 ---
-import ArrowLeft from "@assets/move-left.svg";
+import Link from "./Link.astro";
 ---
 
-<a
-  href="/"
-  class="block mb-6 font-semibold text-zinc-100 sm:hover:text-zinc-200"
->
-  <ArrowLeft
-    class="ml-1 inline-block w-4 h-4 text-zinc-400 sm:hover:text-zinc-200"
-  />
-  Back to Home
-</a>
+<Link url="/" name="Back to Home" class="mb-6 inline-block" />

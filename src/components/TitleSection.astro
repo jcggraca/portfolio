@@ -1,13 +1,12 @@
 ---
-import ArrowRight from "@assets/move-right.svg";
+import Link from "./Link.astro";
+
 const { title, link } = Astro.props;
 ---
 
-<div class="flex justify-between mb-8">
-  <h2 class="text-lg font-semibold text-zinc-100">{title}</h2>
-
-  <a href={link} class="block text-zinc-400 sm:hover:text-zinc-200">
-    View More
-    <ArrowRight class="ml-1 inline-block w-4 h-4" />
-  </a>
+<div class="mb-8 flex items-baseline justify-between gap-4">
+  <h2 class="text-[1.75rem]/[1.2] font-semibold tracking-[-0.02em] text-ink">
+    {title}
+  </h2>
+  <Link url={link} name="All projects" class="shrink-0" />
 </div>

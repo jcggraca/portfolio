@@ -1,7 +1,8 @@
 ---
 import siteConfig from "@/site.config";
+import Sidebar from "@components/Sidebar.astro";
 import Stars from "@components/Stars.astro";
-import "@fontsource/inter";
+import "inter-ui/inter.css";
 import "@styles/global.css";
 
 interface Props {
@@ -20,7 +21,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteConfig.author,
-  jobTitle: "Frontend Engineer",
+  jobTitle: "Frontend Developer",
   url: pageUrl,
   sameAs: [
     "https://github.com/jcggraca",
@@ -48,9 +49,10 @@ const personSchema = {
     <script
       is:inline
       defer
-      type="text/partytown"
       src="https://umami.jgraca.xyz/script.js"
-      data-website-id="1b699f51-6f9e-4c89-8746-566aef708108"></script>
+      data-domains="joaograca.dev"
+      data-website-id="1b699f51-6f9e-4c89-8746-566aef708108"
+    ></script>
 
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -79,15 +81,17 @@ const personSchema = {
       type="application/ld+json"
       set:html={JSON.stringify(personSchema)}
     />
-
     <title>{pageTitle}</title>
   </head>
   <body class="font-sans">
     <Stars />
     <div class="relative min-h-svh z-10">
-      <main class="mx-auto max-w-2xl px-4 pb-2 pt-12 sm:pb-2 sm:pt-24">
-        <slot />
-      </main>
+      <div class="mx-auto max-w-2xl px-4 pt-12 pb-16 lg:grid lg:max-w-[70rem] lg:grid-cols-[17rem_minmax(0,42rem)] lg:justify-between lg:gap-16 lg:px-8 lg:py-24">
+        <Sidebar />
+        <main>
+          <slot />
+        </main>
+      </div>
     </div>
   </body>
 </html>
